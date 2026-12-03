@@ -26,7 +26,7 @@ npm test        # tests + rapport de couverture (coverage/lcov.info)
 npm run lint    # ESLint
 ```
 
-Ouvrir `index.html` dans un navigateur suffit pour lancer le site.
+Ouvrir `index.html` dans un navigateur suffit pour lancer le site, ou bien `npm start` pour le servir sur http://localhost:8080.
 
 ## Organisation du code
 

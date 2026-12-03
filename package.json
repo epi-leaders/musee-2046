@@ -5,6 +5,7 @@
   "description": "Musée virtuel des réussites de l'Humanité (2006 à 2046), Nuit de l'Info 2026, avec le jeu Pingu prend la page.",
   "license": "MIT",
   "scripts": {
+    "start": "serve -l 8080 .",
     "test": "vitest run",
     "test:watch": "vitest",
     "coverage": "vitest run --coverage",
@@ -17,5 +18,8 @@
     "globals": "^16.5.0",
     "jsdom": "^26.1.0",
     "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "serve": "^14.2.8"
   }
 }
