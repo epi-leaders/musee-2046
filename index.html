@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="clair">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Musée 2046 : le musée des réussites de l'Humanité</title>
+<meta name="description" content="Musée virtuel des réussites de l'Humanité de 2006 à 2046 : visites guidées, salles thématiques, collections insolites et expositions. Nuit de l'Info 2026.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2314213d'/%3E%3Cpath d='M6 13 16 6l10 7H6zm2 2h3v9H8zm6.5 0h3v9h-3zM21 15h3v9h-3zM6 25h20v2H6z' fill='%23e9b949'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<header class="top">
+  <a class="logo" href="#accueil" aria-label="Musée 2046, accueil">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13 16 6l10 7H6zm2 2h3v9H8zm6.5 0h3v9h-3zM21 15h3v9h-3zM6 25h20v2H6z" fill="currentColor"/></svg>
+    <span>Musée 2046</span>
+  </a>
+  <nav class="menu" aria-label="Navigation principale">
+    <a href="#visite">Visite guidée</a>
+    <a href="#salles">Salles</a>
+    <a href="#frise">Frise</a>
+    <a href="#collections">Collections</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#livre">Livre d'or</a>
+  </nav>
+  <div class="a11y" role="group" aria-label="Réglages d'accessibilité">
+    <button type="button" class="chip" id="txt-moins" aria-label="Réduire la taille du texte">A−</button>
+    <button type="button" class="chip" id="txt-plus" aria-label="Agrandir la taille du texte">A+</button>
+    <button type="button" class="chip" id="theme" aria-pressed="false">Mode sombre</button>
+  </div>
+</header>
+
+<main id="contenu">
+
+  <!-- Accueil -->
+  <section id="accueil" class="hero">
+    <div class="hero-txt">
+      <p class="kicker">Retour de 2046 · Nuit de l'Info 2026</p>
+      <h1>Le musée des réussites de l'Humanité</h1>
+      <p class="lead">Une intelligence artificielle nous a projetés en 2046. Nous en sommes revenus avec une mission : vous montrer ce que l'humanité a réussi entre 2006 et 2046, pour vous donner envie de construire la suite.</p>
+      <div class="cta">
+        <button type="button" class="btn" id="btn-visite">Commencer la visite guidée</button>
+        <button type="button" class="btn alt" id="btn-audio" aria-pressed="false">Visite audio</button>
+      </div>
+      <label class="opt"><input type="checkbox" id="opt-anim"> Réduire les animations</label>
+    </div>
+    <img class="hero-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 320'%3E%3Crect width='420' height='320' rx='22' fill='%23f3e3bf'/%3E%3Cpath d='M40 110 210 40l170 70z' fill='%2314213d'/%3E%3Crect x='40' y='112' width='340' height='14' fill='%2314213d'/%3E%3Cg fill='%23fffdf7' stroke='%2314213d' stroke-width='6'%3E%3Crect x='62' y='138' width='42' height='120'/%3E%3Crect x='140' y='138' width='42' height='120'/%3E%3Crect x='238' y='138' width='42' height='120'/%3E%3Crect x='316' y='138' width='42' height='120'/%3E%3C/g%3E%3Crect x='30' y='262' width='360' height='18' fill='%2314213d'/%3E%3Ccircle cx='210' cy='86' r='16' fill='%23e9b949'/%3E%3Ctext x='210' y='305' font-family='Georgia' font-size='18' text-anchor='middle' fill='%2314213d'%3E2006 · 2046%3C/text%3E%3C/svg%3E" alt="Façade d'un musée à colonnes avec l'inscription 2006 à 2046" width="420" height="320">
+  </section>
+
+  <!-- Chiffres -->
+  <section class="stats" aria-label="Le musée en chiffres">
+    <div><strong id="nb-reussites">0</strong><span>réussites exposées</span></div>
+    <div><strong>5</strong><span>salles thématiques</span></div>
+    <div><strong>40</strong><span>années de progrès</span></div>
+    <div><strong id="nb-parcours">0</strong><span>œuvres dans votre parcours</span></div>
+  </section>
+
+  <!-- Visite guidée -->
+  <section id="visite" class="bloc">
+    <h2>Les visites guidées</h2>
+    <p>Choisissez un parcours : la guide vous accompagne salle par salle. Vous pouvez aussi l'écouter à voix haute.</p>
+    <div class="grid3">
+      <article class="card tour">
+        <p class="emoji" aria-hidden="true">🧭</p>
+        <h3>La visite express</h3>
+        <p>Les incontournables en 5 étapes, pour découvrir le musée en quelques minutes.</p>
+        <button type="button" class="btn small" data-tour="express">Partir en visite</button>
+      </article>
+      <article class="card tour">
+        <p class="emoji" aria-hidden="true">🚀</p>
+        <h3>Vers les étoiles</h3>
+        <p>Des robots sur Mars aux télescopes géants : l'aventure spatiale de 2006 à 2046.</p>
+        <button type="button" class="btn small" data-tour="espace">Partir en visite</button>
+      </article>
+      <article class="card tour">
+        <p class="emoji" aria-hidden="true">💡</p>
+        <h3>Hasards heureux</h3>
+        <p>Inventeurs excentriques, échecs devenus succès et découvertes inattendues.</p>
+        <button type="button" class="btn small" data-tour="hasard">Partir en visite</button>
+      </article>
+    </div>
+  </section>
+
+  <!-- Salles -->
+  <section id="salles" class="bloc">
+    <h2>Les salles thématiques</h2>
+    <div class="outils">
+      <div class="filtres" role="group" aria-label="Filtrer par salle">
+        <button type="button" class="chip actif" data-salle="toutes" aria-pressed="true">Toutes</button>
+        <button type="button" class="chip" data-salle="sante" aria-pressed="false">Santé</button>
+        <button type="button" class="chip" data-salle="climat" aria-pressed="false">Climat</button>
+        <button type="button" class="chip" data-salle="espace" aria-pressed="false">Espace</button>
+        <button type="button" class="chip" data-salle="savoir" aria-pressed="false">Savoir</button>
+        <button type="button" class="chip" data-salle="societe" aria-pressed="false">Société</button>
+      </div>
+      <label class="recherche">
+        <span class="sr">Rechercher une réussite</span>
+        <input type="search" id="recherche" placeholder="Rechercher : vaccin, Mars, eau...">
+      </label>
+    </div>
+    <p class="info" id="resultat" aria-live="polite"></p>
+    <div class="grid3" id="oeuvres"></div>
+  </section>
+
+  <!-- Mon parcours -->
+  <section id="parcours" class="bloc">
+    <h2>Mon parcours</h2>
+    <p>Ajoutez des œuvres avec le bouton « Ajouter à mon parcours » : elles restent enregistrées sur cet appareil.</p>
+    <ul class="liste-parcours" id="liste-parcours"></ul>
+    <div class="cta">
+      <button type="button" class="btn alt small" id="btn-imprimer">Imprimer mon parcours</button>
+      <button type="button" class="btn ghost small" id="btn-vider">Vider le parcours</button>
+    </div>
+  </section>
+
+  <!-- Frise -->
+  <section id="frise" class="bloc">
+    <h2>Frise chronologique</h2>
+    <label class="curseur" for="annee">Afficher jusqu'en <output id="annee-val" for="annee">2046</output></label>
+    <input type="range" id="annee" min="2006" max="2046" value="2046" step="1">
+    <ol class="frise" id="liste-frise"></ol>
+  </section>
+
+  <!-- Exposition éphémère -->
+  <section id="expo" class="bloc expo">
+    <div>
+      <p class="kicker">Exposition éphémère</p>
+      <h2 id="expo-titre">...</h2>
+      <p id="expo-texte">...</p>
+      <button type="button" class="btn small" id="expo-suivante">Exposition suivante</button>
+    </div>
+    <p class="expo-emoji" id="expo-emoji" aria-hidden="true">🎨</p>
+  </section>
+
+  <!-- Collections insolites -->
+  <section id="collections" class="bloc">
+    <h2>Collections insolites</h2>
+    <p>Ouvrez les vitrines pour découvrir leurs secrets.</p>
+    <div class="vitrines">
+      <details>
+        <summary>Les inventions nées d'un échec</summary>
+        <p>Le Post-it est né d'une colle « ratée », trop faible. Le four à micro-ondes est issu d'une barre chocolatée fondue près d'un radar. En 2046, le musée garde une salle entière pour les erreurs qui ont mal tourné... dans le bon sens.</p>
+      </details>
+      <details>
+        <summary>Le cabinet des inventeurs excentriques</summary>
+        <p>Depuis 1901, le Concours Lépine met à l'honneur des inventeurs indépendants et leurs objets malins du quotidien. Notre vitrine imagine les lauréats de 2046 : la chaussette qui retrouve sa jumelle, le parapluie qui sèche tout seul...</p>
+      </details>
+      <details>
+        <summary>Les collectifs qui ont tout changé</summary>
+        <p>Wikipédia, les logiciels libres, les cartes collaboratives : des millions d'inconnus qui, ensemble, ont bâti des biens communs. Aucun nom sur la plaque, juste un grand merci.</p>
+      </details>
+      <details>
+        <summary>Les petites victoires du quotidien</summary>
+        <p>Une rampe d'accès, un sous-titre, un bouton plus grand : l'accessibilité a rendu le monde utilisable par tous. Ce sont les réussites qu'on ne voit pas, mais qui changent tout.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Quiz -->
+  <section id="quiz" class="bloc">
+    <h2>Quiz : réel ou rapporté de 2046 ?</h2>
+    <p>Pour chaque réussite, devinez si elle a déjà eu lieu ou si nous l'avons vue lors de notre voyage en 2046.</p>
+    <div class="card quiz">
+      <p class="quiz-num" id="quiz-num">Question 1</p>
+      <p class="quiz-q" id="quiz-q">...</p>
+      <div class="cta">
+        <button type="button" class="btn small" data-rep="reel">Déjà réel</button>
+        <button type="button" class="btn alt small" data-rep="futur">Vu en 2046</button>
+      </div>
+      <p class="quiz-fb" id="quiz-fb" aria-live="polite"></p>
+      <button type="button" class="btn ghost small" id="quiz-suivant" hidden>Question suivante</button>
+    </div>
+  </section>
+
+  <!-- Livre d'or -->
+  <section id="livre" class="bloc">
+    <h2>Livre d'or du futur</h2>
+    <div class="deux">
+      <form id="form-livre" novalidate>
+        <label for="nom">Votre prénom</label>
+        <input id="nom" name="nom" type="text" maxlength="40" autocomplete="given-name" required placeholder="Ada">
+        <label for="msg">La réussite que vous aimeriez voir au musée en 2046</label>
+        <textarea id="msg" name="msg" rows="3" maxlength="200" required placeholder="En 2046, j'aimerais..."></textarea>
+        <label class="opt"><input type="checkbox" id="publier" checked> Afficher mon message publiquement</label>
+        <button class="btn" type="submit">Signer le livre d'or</button>
+        <p class="info" id="form-info" aria-live="polite"></p>
+      </form>
+      <div>
+        <h3>Derniers messages</h3>
+        <ul class="messages" id="messages"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Jeu KPS -->
+  <section id="jeu" class="bloc jeu">
+    <div>
+      <p class="kicker">Défi Kernel Panic Systems</p>
+      <h2>Le pingouin prend la page !</h2>
+      <p>Des bugs ont envahi le musée. Aidez Pingu à sauver la page : ici, chaque texte, liste, bouton ou lien devient un élément du jeu.</p>
+      <button type="button" class="btn" id="btn-jeu">Jouer avec Pingu</button>
+    </div>
+  </section>
+</main>
+
+<footer class="pied">
+  <p><strong>Musée 2046</strong>, projet réalisé en une nuit pour la Nuit de l'Info 2026 par l'équipe EPI.</p>
+  <p>Les réussites datées après 2026 sont imaginées (rapportées de notre « voyage » en 2046). Code sous licence libre MIT, aucune donnée envoyée à un serveur.</p>
+  <p><a href="#salles">Salles</a> · <a href="#frise">Frise</a> · <a href="#livre">Livre d'or</a> · <a href="#">Haut de page</a></p>
+</footer>
+
+<!-- Fiche d'une œuvre -->
+<dialog id="fiche" aria-labelledby="fiche-titre" data-pingu="ignore">
+  <article>
+    <p class="kicker" id="fiche-meta"></p>
+    <h3 id="fiche-titre"></h3>
+    <p id="fiche-texte"></p>
+    <p class="fiche-src" id="fiche-src"></p>
+    <div class="cta">
+      <button type="button" class="btn small" id="fiche-ajout">Ajouter à mon parcours</button>
+      <button type="button" class="btn alt small" id="fiche-ecouter">Écouter</button>
+      <button type="button" class="btn ghost small" id="fiche-fermer">Fermer</button>
+    </div>
+  </article>
+</dialog>
+
+<!-- Panneau de la visite guidée -->
+<div class="guide" id="guide" hidden role="dialog" aria-live="polite" aria-labelledby="guide-titre" data-pingu="ignore">
+  <p class="kicker" id="guide-etape"></p>
+  <h3 id="guide-titre"></h3>
+  <p id="guide-texte"></p>
+  <div class="cta">
+    <button type="button" class="btn ghost small" id="guide-prec">Précédent</button>
+    <button type="button" class="btn small" id="guide-suiv">Suivant</button>
+    <button type="button" class="btn alt small" id="guide-voix" aria-pressed="false">🔊 Voix</button>
+    <button type="button" class="btn ghost small" id="guide-fin">Quitter</button>
+  </div>
+</div>
+
+<script src="js/lib/musee-data.js"></script>
+<script src="js/lib/musee-core.js"></script>
+<script src="js/app.js"></script>
+<script src="pingu/pingu-game.js" defer></script>
+</body>
+</html>
