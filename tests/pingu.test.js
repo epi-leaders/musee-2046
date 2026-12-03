@@ -299,6 +299,7 @@ describe('bugs, boss et fin de partie', () => {
     const bug = S().bugs[0];
     const el = bug.el;
     const original = el.textContent;
+    T().corruptStop(el);
     T().corruptStart(el, 1);
     T().corruptTick(1);
     expect(el.textContent).not.toBe(original);
