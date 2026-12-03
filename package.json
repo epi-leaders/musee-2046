@@ -1,0 +1,21 @@
+{
+  "name": "musee-2046",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Musée virtuel des réussites de l'Humanité (2006 à 2046), Nuit de l'Info 2026, avec le jeu Pingu prend la page.",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "coverage": "vitest run --coverage",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@vitest/coverage-v8": "^3.2.7",
+    "eslint": "^9.39.5",
+    "globals": "^16.5.0",
+    "jsdom": "^26.1.0",
+    "vitest": "^3.2.7"
+  }
+}
