@@ -18,6 +18,8 @@ Revenus d'un voyage en 2046, nous présentons les inventions, découvertes et av
 
 Site 100 % statique : aucun serveur, aucune donnée envoyée.
 
+**En ligne** : https://epi-leaders.github.io/musee-2046/ (jeu Pingu direct : https://epi-leaders.github.io/musee-2046/#pingu)
+
 ## Développement
 
 ```bash
