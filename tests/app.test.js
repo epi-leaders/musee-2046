@@ -253,4 +253,14 @@ describe('jeu', () => {
     expect($('#guide').hidden).toBe(true);
     delete globalThis.Pingu;
   });
+  it('lance Casse-site depuis son bouton', () => {
+    loadSite();
+    const start = vi.fn();
+    globalThis.CasseSite = { start };
+    click('#btn-visite');
+    click('#btn-casse');
+    expect(start).toHaveBeenCalled();
+    expect($('#guide').hidden).toBe(true);
+    delete globalThis.CasseSite;
+  });
 });
