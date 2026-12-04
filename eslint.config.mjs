@@ -5,7 +5,7 @@ export default [
   { ignores: ['node_modules/', 'coverage/', '.scannerwork/'] },
   js.configs.recommended,
   {
-    files: ['js/**/*.js'],
+    files: ['js/**/*.js', 'pingu/**/*.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',

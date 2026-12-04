@@ -193,6 +193,15 @@
     </div>
   </section>
 
+  <!-- Jeu KPS -->
+  <section id="jeu" class="bloc jeu">
+    <div>
+      <p class="kicker">Défi Kernel Panic Systems</p>
+      <h2>Le pingouin prend la page !</h2>
+      <p>Des bugs ont envahi le musée. Aidez Pingu à sauver la page : ici, chaque texte, liste, bouton ou lien devient un élément du jeu.</p>
+      <div class="cta"><button type="button" class="btn" id="btn-jeu">Jouer avec Pingu</button></div>
+    </div>
+  </section>
 </main>
 
 <footer class="pied">
@@ -202,7 +211,7 @@
 </footer>
 
 <!-- Fiche d'une œuvre -->
-<dialog id="fiche" aria-labelledby="fiche-titre">
+<dialog id="fiche" aria-labelledby="fiche-titre" data-pingu="ignore">
   <article>
     <p class="kicker" id="fiche-meta"></p>
     <h3 id="fiche-titre">Fiche de l'œuvre</h3>
@@ -217,7 +226,7 @@
 </dialog>
 
 <!-- Panneau de la visite guidée -->
-<div class="guide" id="guide" hidden role="dialog" aria-live="polite" aria-labelledby="guide-titre">
+<div class="guide" id="guide" hidden role="dialog" aria-live="polite" aria-labelledby="guide-titre" data-pingu="ignore">
   <p class="kicker" id="guide-etape"></p>
   <h3 id="guide-titre">Visite guidée</h3>
   <p id="guide-texte"></p>
@@ -232,5 +241,6 @@
 <script src="js/lib/musee-data.js"></script>
 <script src="js/lib/musee-core.js"></script>
 <script src="js/app.js"></script>
+<script src="pingu/pingu-game.js" defer></script>
 </body>
 </html>

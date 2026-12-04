@@ -363,7 +363,14 @@
   $('#btn-visite').addEventListener('click', function () { lancerTour('express', false); });
   $('#btn-audio').addEventListener('click', function (e) { e.currentTarget.setAttribute('aria-pressed', 'true'); lancerTour('express', true); });
   doc.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && tour) finTour();
+    const jeuActif = root.Pingu && root.Pingu.state;
+    if (e.key === 'Escape' && tour && !jeuActif) finTour();
+  });
+
+  /* ---------------- Jeu Pingu (défi KPS) ---------------- */
+  $('#btn-jeu').addEventListener('click', function () {
+    if (tour) finTour();
+    if (root.Pingu) root.Pingu.start();
   });
 
   /* Accès pour les tests automatisés */

@@ -14,10 +14,11 @@ Revenus d'un voyage en 2046, nous présentons les inventions, découvertes et av
 - Quiz « réel ou rapporté de 2046 ? ».
 - Livre d'or enregistré sur l'appareil.
 - Accessibilité : taille du texte, mode sombre, réduction des animations, navigation clavier.
+- **Pingu prend la page** (défi Kernel Panic Systems) : un jeu de plateforme où les éléments HTML de la page deviennent le niveau. Lancement par le bouton en bas à gauche ou avec `#pingu` dans l'adresse.
 
 Site 100 % statique : aucun serveur, aucune donnée envoyée.
 
-**En ligne** : https://epi-leaders.github.io/musee-2046/
+**En ligne** : https://epi-leaders.github.io/musee-2046/ (jeu Pingu direct : https://epi-leaders.github.io/musee-2046/#pingu)
 
 **Code source** : https://github.com/epi-leaders/musee-2046
 
@@ -38,6 +39,7 @@ Ouvrir `index.html` dans un navigateur suffit pour lancer le site, ou bien `npm 
 | `js/lib/musee-data.js` | Contenu du musée (données pures) |
 | `js/lib/musee-core.js` | Logique métier pure et testée (filtres, quiz, livre d'or, préférences) |
 | `js/app.js` | Liaison entre l'interface et la logique |
+| `pingu/pingu-game.js` | Jeu Pingu prend la page |
 | `tests/` | Tests Vitest (jsdom) |
 
 ## Qualité (défi Toyota « Développez façon TPS »)

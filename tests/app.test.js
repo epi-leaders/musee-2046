@@ -242,3 +242,15 @@ describe('visites guidées', () => {
   });
 });
 
+describe('jeu', () => {
+  it('lance Pingu depuis la section du jeu et ferme la visite en cours', () => {
+    loadSite();
+    const start = vi.fn();
+    globalThis.Pingu = { start };
+    click('#btn-visite');
+    click('#btn-jeu');
+    expect(start).toHaveBeenCalled();
+    expect($('#guide').hidden).toBe(true);
+    delete globalThis.Pingu;
+  });
+});
