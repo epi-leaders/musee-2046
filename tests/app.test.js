@@ -242,25 +242,3 @@ describe('visites guidées', () => {
   });
 });
 
-describe('jeu', () => {
-  it('lance Pingu depuis la section du jeu et ferme la visite en cours', () => {
-    loadSite();
-    const start = vi.fn();
-    globalThis.Pingu = { start };
-    click('#btn-visite');
-    click('#btn-jeu');
-    expect(start).toHaveBeenCalled();
-    expect($('#guide').hidden).toBe(true);
-    delete globalThis.Pingu;
-  });
-  it('lance Casse-site depuis son bouton', () => {
-    loadSite();
-    const start = vi.fn();
-    globalThis.CasseSite = { start };
-    click('#btn-visite');
-    click('#btn-casse');
-    expect(start).toHaveBeenCalled();
-    expect($('#guide').hidden).toBe(true);
-    delete globalThis.CasseSite;
-  });
-});

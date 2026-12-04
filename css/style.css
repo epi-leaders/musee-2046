@@ -112,10 +112,6 @@ form label{font-weight:600}
 .messages small{color:var(--doux)}
 
 /* Jeu */
-.jeu{background:#14213d;color:#fff;border-radius:22px;margin-bottom:40px}
-.jeu h2{color:#fff}
-.jeu .kicker{color:#00d084}
-.jeu .btn{background:#00d084;color:#04201a}
 
 /* Pied */
 .pied{background:#14213d;color:#c9d2e3;padding:36px 5vw;font-size:.95rem}
@@ -134,4 +130,4 @@ dialog article{padding:26px}
 .calme *,.calme *:before,.calme *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 @media (max-width:860px){.hero,.deux,.expo{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero-img{max-width:420px}}
-@media print{.top,.hero,.stats,#visite,#salles,#frise,#expo,#collections,#quiz,#livre,#jeu,.pied,.cta,#pg-launch{display:none!important}#parcours{padding:0}}
+@media print{.top,.hero,.stats,#visite,#salles,#frise,#expo,#collections,#quiz,#livre,.pied,.cta{display:none!important}#parcours{padding:0}}

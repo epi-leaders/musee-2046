@@ -2,7 +2,7 @@
   "name": "musee-2046",
   "version": "1.0.0",
   "private": true,
-  "description": "Musée virtuel des réussites de l'Humanité (2006 à 2046), Nuit de l'Info 2026, avec le jeu Pingu prend la page.",
+  "description": "Musée virtuel des réussites de l'Humanité (2006 à 2046), Nuit de l'Info 2026.",
   "license": "MIT",
   "scripts": {
     "start": "serve -l 8080 .",
