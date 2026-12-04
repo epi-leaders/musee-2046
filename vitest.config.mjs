@@ -11,7 +11,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'lcov'],
       reportsDirectory: 'coverage',
-      include: ['js/**/*.js', 'pingu/**/*.js'],
+      include: ['js/**/*.js', 'pingu/**/*.js', 'casse/**/*.js'],
       thresholds: { lines: 80, functions: 80, statements: 80, branches: 70 }
     }
   }

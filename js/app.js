@@ -373,6 +373,12 @@
     if (root.Pingu) root.Pingu.start();
   });
 
+  /* ---------------- Casse-site (défi Capgemini) ---------------- */
+  $('#btn-casse').addEventListener('click', function () {
+    if (tour) finTour();
+    if (root.CasseSite) root.CasseSite.start();
+  });
+
   /* Accès pour les tests automatisés */
   root.MuseeApp = { choisirSalle: choisirSalle, ouvrirFiche: ouvrirFiche, lancerTour: lancerTour, finTour: finTour, voixOK: voixOK };
 })(globalThis);
