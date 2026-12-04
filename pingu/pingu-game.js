@@ -639,7 +639,24 @@
     return null;
   }
 
+  /* Une frame de Pingu : chaque étape est une petite fonction (complexité réduite). */
   function step(dt) {
+    tickTimers(dt);
+    const dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
+    if (dir) S.face = dir;
+    const lad = ladderAt();
+    if (lad && !S.climbing) say('Une liste ! Flèche haut pour grimper.', 'near-ladder');
+    if (stepLadder(dt, dir, lad)) { afterMove(dt); return; }
+    moveHorizontal(dt, dir);
+    if (tryPortal()) { afterMove(dt); return; }
+    stepJump(dt, lad);
+    if (pressed.f) throwFish();
+    moveX(dt);
+    moveY(dt);
+    afterMove(dt);
+  }
+
+  function tickTimers(dt) {
     const P = S;
     P.elapsed += dt;
     if (P.inv > 0) P.inv -= dt;
@@ -653,51 +670,58 @@
     P.forkT -= dt;
     if (P.forkT <= 0) { P.forkT = 22; forkBug(); }
     if (P.boss && !P.boss.dead) bossStep(dt);
+  }
 
-    const dir = (keys.r ? 1 : 0) - (keys.l ? 1 : 0);
-    if (dir) P.face = dir;
-    const lad = ladderAt();
-    if (lad && !P.climbing) say('Une liste ! Flèche haut pour grimper.', 'near-ladder');
-
-    /* --- échelles (listes) --- */
+  /* Échelles (listes). Renvoie true si Pingu grimpe encore à la fin de la frame. */
+  function stepLadder(dt, dir, lad) {
+    const P = S;
     if (!P.climbing && lad) {
       const onTop = P.ground && P.ground.kind === 'laddertop' && P.ground.el === lad.el;
       if ((keys.u && !onTop) || (keys.d && onTop)) { P.climbing = lad; P.vx = 0; P.vy = 0; if (onTop) P.y += 6; discover('ladder'); }
     }
-    if (P.climbing) {
-      const z = ladderAt();
-      if (!z) P.climbing = null;
-      else {
-        P.climbing = z;
-        P.vy = ((keys.d ? 1 : 0) - (keys.u ? 1 : 0)) * PHY.climb;
-        P.vx = dir * 120;
-        P.x = clamp(P.x + P.vx * dt, z.l - PW / 2 + 6, z.r - PW / 2 - 6);
-        P.y += P.vy * dt;
-        P.ground = null; P.fallV = 0;
-        if (P.y + PH <= z.t + 2 && keys.u) { P.y = z.t - PH; P.climbing = null; P.vy = 0; }
-        else if (P.y + PH >= z.b && keys.d) { P.climbing = null; }
-        if (pressed.j) { P.climbing = null; P.vy = -PHY.jump * 0.8; SFX.jump(); }
-        if (P.climbing) { afterMove(dt); return; }
-      }
-    }
+    if (!P.climbing) return false;
+    const z = ladderAt();
+    if (!z) { P.climbing = null; return false; }
+    P.climbing = z;
+    P.vy = ((keys.d ? 1 : 0) - (keys.u ? 1 : 0)) * PHY.climb;
+    P.vx = dir * 120;
+    P.x = clamp(P.x + P.vx * dt, z.l - PW / 2 + 6, z.r - PW / 2 - 6);
+    P.y += P.vy * dt;
+    P.ground = null; P.fallV = 0;
+    if (P.y + PH <= z.t + 2 && keys.u) { P.y = z.t - PH; P.climbing = null; P.vy = 0; }
+    else if (P.y + PH >= z.b && keys.d) { P.climbing = null; }
+    if (pressed.j) { P.climbing = null; P.vy = -PHY.jump * 0.8; SFX.jump(); }
+    return Boolean(P.climbing);
+  }
 
-    /* --- déplacement horizontal --- */
-    const g = P.ground, onIce = g && g.kind === 'ice';
+  function moveHorizontal(dt, dir) {
+    const P = S, g = P.ground, onIce = g && g.kind === 'ice';
     const maxV = onIce ? PHY.iceMax : PHY.walk;
-    const acc = onIce ? PHY.iceAccel : (g ? PHY.accel : PHY.airAccel);
+    let acc = PHY.airAccel;
+    let friction = 450;
+    if (onIce) { acc = PHY.iceAccel; friction = 110; }
+    else if (g) { acc = PHY.accel; friction = 2600; }
     if (dir) {
       P.vx += dir * acc * dt;
       if (Math.abs(P.vx) > maxV) P.vx = Math.sign(P.vx) * Math.max(maxV, Math.abs(P.vx) - 1400 * dt);
     } else {
-      P.vx = approach(P.vx, 0, (onIce ? 110 : (g ? 2600 : 450)) * dt);
+      P.vx = approach(P.vx, 0, friction * dt);
     }
+  }
 
-    /* --- portail (lien) : flèche bas --- */
-    const portal = g ? zoneAt(portals, 2) : null;
-    if (portal && !pressed.d) say('Un lien sous mes pattes... flèche bas pour me téléporter.', 'near-portal');
-    if (portal && pressed.d && !keys.j) { warp(portal); afterMove(dt); return; }
+  /* Portail (lien) : flèche bas. Renvoie true si Pingu s'est téléporté. */
+  function tryPortal() {
+    const portal = S.ground ? zoneAt(portals, 2) : null;
+    if (!portal) return false;
+    if (!pressed.d) { say('Un lien sous mes pattes... flèche bas pour me téléporter.', 'near-portal'); return false; }
+    if (keys.j) return false;
+    warp(portal);
+    return true;
+  }
 
-    /* --- saut / descente à travers une plateforme --- */
+  /* Saut, descente à travers une plateforme et gravité. */
+  function stepJump(dt, lad) {
+    const P = S, g = P.ground;
     if (g) P.coyote = 0.09; else P.coyote -= dt;
     const jumpPress = pressed.j || (pressed.u && !lad);
     if (jumpPress && P.coyote > 0) {
@@ -709,73 +733,88 @@
     }
     if (!keys.j && !keys.u && P.vy < -260 && P.noCut <= 0) P.vy += PHY.grav * 1.3 * dt;
     P.vy = Math.min(PHY.maxFall, P.vy + PHY.grav * dt);
+  }
 
-    /* --- poisson (arme) --- */
-    if (pressed.f) {
-      if (P.ammo > 0) {
-        P.ammo--;
-        const f = { x: P.x + (P.face > 0 ? PW - 4 : -20), y: P.y + 16, vx: P.face * 580 + P.vx * 0.3, vy: -170, life: 1.4, face: P.face };
-        f.dom = makeEnt('pg-fish', SVG_FISH);
-        S.fishes.push(f); SFX.toss();
-      } else say('Plus de poissons ! Un coup de tête dans un titre pour en avoir.', 'no-ammo');
-    }
+  function throwFish() {
+    const P = S;
+    if (P.ammo <= 0) { say('Plus de poissons ! Un coup de tête dans un titre pour en avoir.', 'no-ammo'); return; }
+    P.ammo--;
+    const f = { x: P.x + (P.face > 0 ? PW - 4 : -20), y: P.y + 16, vx: P.face * 580 + P.vx * 0.3, vy: -170, life: 1.4, face: P.face };
+    f.dom = makeEnt('pg-fish', SVG_FISH);
+    S.fishes.push(f); SFX.toss();
+  }
 
-    /* --- axe X + murs (images) --- */
+  /* Axe X : murs (images). */
+  function moveX(dt) {
+    const P = S;
     let nx = clamp(P.x + P.vx * dt, 0, docW - PW);
     for (let i = 0; i < walls.length; i++) {
       const w = walls[i];
       if (P.y + PH - 3 <= w.t || P.y + 3 >= w.b) continue;
-      if (nx + PW > w.l && nx < w.r) {
-        if (P.x + PW <= w.l + 1) { nx = w.l - PW; P.vx = 0; discover('wall'); }
-        else if (P.x >= w.r - 1) { nx = w.r; P.vx = 0; discover('wall'); }
-      }
+      if (nx + PW <= w.l || nx >= w.r) continue;
+      if (P.x + PW <= w.l + 1) { nx = w.l - PW; P.vx = 0; discover('wall'); }
+      else if (P.x >= w.r - 1) { nx = w.r; P.vx = 0; discover('wall'); }
     }
     P.x = nx;
+  }
 
-    /* --- axe Y : atterrissages, plafonds, coups de tête --- */
-    const prevB = P.y + PH, prevT = P.y, prevVy = P.vy;
-    P.prevB = prevB; P.fallV = prevVy;
+  /* Axe Y : atterrissages en descente, plafonds et coups de tête en montée. */
+  function moveY(dt) {
+    const P = S, prevVy = P.vy;
+    P.prevB = P.y + PH; P.fallV = prevVy;
     let ny = P.y + P.vy * dt, landed = null;
     if (P.vy >= 0) {
-      let best = Infinity;
-      const lists = [plats, walls];
-      for (let L = 0; L < 2; L++) {
-        const arr = lists[L];
-        for (let k = 0; k < arr.length; k++) {
-          const p = arr[k];
-          if (p.el === P.dropEl) continue;
-          if (!hOverlap(P.x, PW, p, 9)) continue;
-          if (prevB <= p.t + 3 && ny + PH >= p.t && p.t < best) { best = p.t; landed = p; }
-        }
-      }
-      if (ny + PH >= docH && docH < best) { best = docH; landed = GROUND; }
-      if (landed) ny = best - PH;
+      const hit = findLanding(ny);
+      landed = hit.landed;
+      if (landed) ny = hit.top - PH;
     } else {
-      for (let m = 0; m < walls.length; m++) {
-        const wc = walls[m];
-        if (hOverlap(P.x, PW, wc, 6) && prevT >= wc.b - 3 && ny < wc.b) { ny = wc.b; P.vy = 0; }
-      }
-      for (let q = 0; q < plats.length; q++) {
-        const h = plats[q];
-        if (h.kind !== 'bump' || !hOverlap(P.x, PW, h, 8)) continue;
-        if (prevT >= h.b - 3 && ny < h.b) {
-          if (P.boss && h.el === P.boss.el) { bossHit(2); ny = h.b; P.vy = 120; continue; }
-          const lastB = P.bonkCd.get(h.el) || -9;
-          if (P.elapsed - lastB > 1.2) {
-            P.bonkCd.set(h.el, P.elapsed);
-            flash(h.el, 'pg-bonk', 360);
-            P.ammo++; P.score += 20; SFX.bonk();
-            pop(P.x + PW / 2, h.b - 18, '+1 poisson');
-            discover('bump');
-          }
-          if (h.r - h.l < W.innerWidth * 0.6) { ny = h.b; P.vy = 60; }
-        }
-      }
+      ny = hitCeilings(ny);
     }
     P.y = ny;
     if (landed) land(landed, prevVy); else P.ground = null;
+  }
 
-    afterMove(dt);
+  function findLanding(ny) {
+    const P = S, prevB = P.y + PH;
+    let best = Infinity, landed = null;
+    [plats, walls].forEach(function (arr) {
+      for (let k = 0; k < arr.length; k++) {
+        const p = arr[k];
+        if (p.el === P.dropEl || !hOverlap(P.x, PW, p, 9)) continue;
+        if (prevB <= p.t + 3 && ny + PH >= p.t && p.t < best) { best = p.t; landed = p; }
+      }
+    });
+    if (ny + PH >= docH && docH < best) { best = docH; landed = GROUND; }
+    return { landed: landed, top: best };
+  }
+
+  function hitCeilings(ny) {
+    const P = S, prevT = P.y;
+    for (let m = 0; m < walls.length; m++) {
+      const wc = walls[m];
+      if (hOverlap(P.x, PW, wc, 6) && prevT >= wc.b - 3 && ny < wc.b) { ny = wc.b; P.vy = 0; }
+    }
+    for (let q = 0; q < plats.length; q++) {
+      const h = plats[q];
+      if (h.kind === 'bump' && hOverlap(P.x, PW, h, 8) && prevT >= h.b - 3 && ny < h.b) ny = headBump(h, ny);
+    }
+    return ny;
+  }
+
+  /* Coup de tête dans un titre : poisson bonus, ou coup au boss. */
+  function headBump(h, ny) {
+    const P = S;
+    if (P.boss && h.el === P.boss.el) { bossHit(2); P.vy = 120; return h.b; }
+    const lastB = P.bonkCd.get(h.el) || -9;
+    if (P.elapsed - lastB > 1.2) {
+      P.bonkCd.set(h.el, P.elapsed);
+      flash(h.el, 'pg-bonk', 360);
+      P.ammo++; P.score += 20; SFX.bonk();
+      pop(P.x + PW / 2, h.b - 18, '+1 poisson');
+      discover('bump');
+    }
+    if (h.r - h.l < W.innerWidth * 0.6) { P.vy = 60; return h.b; }
+    return ny;
   }
 
   function land(p, prevVy) {
